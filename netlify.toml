@@ -1,8 +1,8 @@
-# Monorepo layout: the app lives in "frontend". In the Netlify dashboard leave
-# Base directory empty and set Package directory to "frontend".
+# Dashboard settings for this site: Base directory = frontend, Package directory = empty,
+# Publish directory = empty. Paths below are relative to the base directory.
 [build]
   command = "npm run build"
-  publish = "frontend/.next"
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
