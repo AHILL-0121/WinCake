@@ -21,7 +21,7 @@ If `npm install` fails to find a native binding (npm optional-dependency bug), d
 
 ## Deploy (Netlify)
 1. Create a Neon database and apply the schema: `node --env-file=.env.local scripts/db-migrate.mjs` (refuses if tables exist).
-2. In Netlify: **Add new site > Import from Git**, base directory `frontend`, and leave Publish directory empty. The repo-root `netlify.toml` sets the build command, Node 22 and the Next.js runtime plugin.
+2. In Netlify: **Add new site > Import from Git**. Leave **Base directory** empty and set **Package directory** to `frontend`. The repo-root `netlify.toml` sets the build command, publish folder (`frontend/.next`), Node 22 and the Next.js runtime plugin.
 3. Site settings > Environment variables: set all eight from `.env.example`. **`APP_URL` must be the final public URL** (custom domain once you have one). `GROQ_API_KEY` + `MODERATION_MODEL` turn on AI moderation; without them flags are checked by the blocklist only and marked `unchecked`.
 4. `netlify/functions/cleanup.mts` is a scheduled function (03:00 UTC) that calls `/api/cron/cleanup` with `CRON_SECRET`. Check it under Functions after the first deploy.
 5. Client IPs are read from `x-nf-client-connection-ip` (set by Netlify, not spoofable).
