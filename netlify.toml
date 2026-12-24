@@ -1,0 +1,12 @@
+# Netlify reads this file from the repo root (the dashboard's base directory is "frontend").
+[build]
+  base = "frontend"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Serves the Next.js app (pages, API routes, share-card images) from Netlify functions.
+# Without this the deploy is just static files and every page returns 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
