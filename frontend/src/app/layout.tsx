@@ -22,6 +22,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SidePanel />
           {children}
         </div>
+        <footer className="foot">
+          Dev by{" "}
+          <a href="https://sa-portfolio-psi.vercel.app/" target="_blank" rel="noopener noreferrer">SA</a>
+        </footer>
       </body>
     </html>
   );

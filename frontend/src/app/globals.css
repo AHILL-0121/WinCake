@@ -25,7 +25,7 @@ body {
 h1, h2, h3 { font-family: var(--font-heading); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
 
 .shell {
-  min-height: 100dvh;
+  min-height: calc(100dvh - 44px);
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
@@ -36,7 +36,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 800; line-height: 1.
   gap: 16px;
 }
 @media (min-width: 520px) {
-  .shell { min-height: max(720px, calc(100dvh - 48px)); margin-top: 24px; margin-bottom: 24px; border: 2.5px solid var(--color-cocoa); border-radius: 22px; box-shadow: 8px 8px 0 var(--color-cocoa); }
+  .shell { min-height: max(720px, calc(100dvh - 68px)); margin-top: 24px; border: 2.5px solid var(--color-cocoa); border-radius: 22px; box-shadow: 8px 8px 0 var(--color-cocoa); }
 }
 
 .btn {
@@ -80,14 +80,17 @@ textarea.field { min-height: 110px; resize: none; }
 .page { display: block; }
 .side { display: none; }
 @media (min-width: 1024px) {
-  .page { display: flex; justify-content: center; align-items: flex-start; gap: 72px; padding: 0 40px; min-height: 100dvh; }
-  .side { display: flex; flex-direction: column; gap: 22px; width: 400px; position: sticky; top: 0; height: 100dvh; justify-content: center; }
-  .page .shell { margin: 24px 0; flex: none; width: 460px; max-width: 460px; min-height: calc(100dvh - 48px); }
+  .page { display: flex; justify-content: center; align-items: flex-start; gap: 72px; padding: 0 40px; min-height: calc(100dvh - 44px); }
+  .side { display: flex; flex-direction: column; gap: 22px; width: 400px; position: sticky; top: 0; height: calc(100dvh - 44px); justify-content: center; }
+  .page .shell { margin: 24px 0 0; flex: none; width: 460px; max-width: 460px; min-height: calc(100dvh - 68px); }
 }
 @media (min-width: 1024px) and (max-height: 700px) { .side { position: static; height: auto; padding: 40px 0; } }
 .steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: s; }
 .steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; font-size: 17px; }
 .steps li::before { content: counter(s); flex: none; width: 34px; height: 34px; border: 2.5px solid var(--color-cocoa); border-radius: 50%; display: grid; place-items: center; font: 800 16px var(--font-heading); background: var(--color-cream); box-shadow: 2px 2px 0 var(--color-cocoa); }
+
+.foot { height: 44px; display: flex; align-items: center; justify-content: center; gap: 0.3em; font-size: 13px; font-weight: 700; }
+.foot a { text-decoration: underline; text-underline-offset: 3px; font-weight: 800; line-height: 44px; padding: 0 4px; }
 
 /* Skeleton loader for share-card previews */
 .skeleton {
