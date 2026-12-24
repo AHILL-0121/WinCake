@@ -1,31 +1,23 @@
-import { readFile } from "node:fs/promises";
+import { fraunces800, nunito700, nunito800, tamil700 } from "./font-data";
 
 /**
- * Fonts for next/og. Each `new URL("literal", import.meta.url)` is picked up by the bundler,
- * so the files ship with the deployment (Netlify, Vercel, anywhere) instead of being read
- * from node_modules at runtime. Satori reads .woff, not .woff2. Tamil glyphs: Noto Sans Tamil.
+ * Fonts for next/og (satori reads .woff, not .woff2). They are embedded as base64 in font-data.ts,
+ * so nothing is read from disk at runtime: that failed inside Netlify's functions.
+ * Tamil glyphs come from Noto Sans Tamil. Regenerate with `node scripts/embed-fonts.mjs`.
  */
-async function read(url: URL): Promise<ArrayBuffer> {
-  if (url.protocol === "file:") {
-    const b = await readFile(url);
-    return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
-  }
-  return (await fetch(url)).arrayBuffer();
-}
+const decode = (b64: string): ArrayBuffer => {
+  const b = Buffer.from(b64, "base64");
+  return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
+};
 
-let cache: Promise<{ name: string; data: ArrayBuffer; weight: 700 | 800; style: "normal" }[]> | null = null;
+let cache: { name: string; data: ArrayBuffer; weight: 700 | 800; style: "normal" }[] | null = null;
 
-export function ogFonts() {
-  cache ??= Promise.all([
-    read(new URL("../assets/fonts/fraunces-latin-800-normal.woff", import.meta.url)),
-    read(new URL("../assets/fonts/nunito-latin-700-normal.woff", import.meta.url)),
-    read(new URL("../assets/fonts/nunito-latin-800-normal.woff", import.meta.url)),
-    read(new URL("../assets/fonts/noto-sans-tamil-tamil-700-normal.woff", import.meta.url)),
-  ]).then(([fr, n7, n8, ta]) => [
-    { name: "Fraunces", data: fr, weight: 800 as const, style: "normal" as const },
-    { name: "Nunito", data: n7, weight: 700 as const, style: "normal" as const },
-    { name: "Nunito", data: n8, weight: 800 as const, style: "normal" as const },
-    { name: "Noto Sans Tamil", data: ta, weight: 700 as const, style: "normal" as const },
-  ]);
+export async function ogFonts() {
+  cache ??= [
+    { name: "Fraunces", data: decode(fraunces800), weight: 800, style: "normal" },
+    { name: "Nunito", data: decode(nunito700), weight: 700, style: "normal" },
+    { name: "Nunito", data: decode(nunito800), weight: 800, style: "normal" },
+    { name: "Noto Sans Tamil", data: decode(tamil700), weight: 700, style: "normal" },
+  ];
   return cache;
 }
