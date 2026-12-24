@@ -1,0 +1,39 @@
+# Planning docs stay local
+/plan
+*.md
+!README.md
+
+# Secrets (real keys live in frontend/.env.local)
+.env
+.env.*
+!.env.example
+*.env
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Netlify / Vercel local state
+.netlify/
+.vercel/
+
+# Logs and debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tooling
+.claude/
+AGENTS.md
