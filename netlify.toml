@@ -1,8 +1,8 @@
-# Dashboard settings for this site: Base directory = frontend, Package directory = empty,
-# Publish directory = empty. Paths below are relative to the base directory.
+# Monorepo-style layout: Netlify runs from the repo root and the app lives in "frontend".
+# Dashboard settings for this site: Base directory = empty, Publish directory = empty.
 [build]
-  command = "npm run build"
-  publish = ".next"
+  command = "cd frontend && npm install && npm run build"
+  publish = "frontend/.next"
 
 [build.environment]
   NODE_VERSION = "22"
