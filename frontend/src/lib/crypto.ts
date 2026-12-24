@@ -6,6 +6,9 @@ function secret(): string {
     if (process.env.NODE_ENV === "production") throw new Error("HASH_SECRET is required");
     return "dev-only-secret";
   }
+  if (process.env.NODE_ENV === "production" && (s.length < 32 || s.startsWith("change-me"))) {
+    throw new Error("HASH_SECRET must be a random string of at least 32 characters, not the .env.example placeholder");
+  }
   return s;
 }
 
