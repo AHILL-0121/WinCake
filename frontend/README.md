@@ -43,7 +43,7 @@ node --env-file=.env.local scripts/screens.mjs http://localhost:3058 ./shots   #
 ## Share cards and link previews
 - `GET /api/cakes/[slug]/card?format=story|square&layout=stack|quote|cake`: owner-only, after the reveal. Add `&sample=1` for a labelled SAMPLE with made-up wins (owner-only, works before the reveal). Design lives in `src/lib/card.tsx`; colours follow the cake's frosting.
 - The reveal screen has a format toggle, layout chips, a **Share** button (native share sheet with the image attached, so Instagram Stories / WhatsApp Status appear as targets on phones that support it), and a **Download** button.
-- Link previews (`src/lib/og.tsx`, `app/opengraph-image.tsx`, `app/c/[slug]/opengraph-image.tsx`) show Crumb and the flag count, never flag text. Set `APP_URL` to the public address so the image URLs are absolute.
+- Link previews (`src/lib/og.tsx`, `app/opengraph-image.tsx`, `app/c/[slug]/opengraph-image.tsx`) show only Crumb (mood follows the flag count, cherry follows the frosting), never any text. Set `APP_URL` to the public address so the image URLs are absolute.
 
 ## Crumb the mascot
 `src/components/Crumb.tsx`. Use `const [act, fire] = useCrumbAction()`, pass `action={act}` to `<Crumb />`, then call `fire("cheer")`. Reactions: hop, bounce, nod, wiggle, tilt, spin, backflip, flinch, shrug, cheer, yum, wink, dizzy, cherrypop, tongue, wow, wake, poke. Try them all at `/crumb` in dev (404 in production). `node scripts/crumb-frames.mjs <url> <outDir>` captures frame sequences and `scripts/_sheet.mjs` stitches them into a contact sheet.
