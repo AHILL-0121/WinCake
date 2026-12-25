@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <footer className="foot">
           Dev by{" "}
-          <a href="https://sa-portfolio-psi.vercel.app/" target="_blank" rel="noopener noreferrer">SA</a>
+          <a href="https://sa-portfolio-psi.vercel.app/?ref=wincake" target="_blank" rel="noopener noreferrer">SA</a>
         </footer>
       </body>
     </html>
